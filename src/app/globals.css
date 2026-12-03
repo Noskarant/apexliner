@@ -325,36 +325,48 @@ body {
   }
 }
 
-/* Each whole photo slides into view within reserved space. No crop or zoom. */
-.hero-photo-slot {
-  --photo-travel: 12px;
-  padding-block: var(--photo-travel);
+/* Continuous opposing columns, like the original homepage.
+   Only the moving viewport masks the edges: each photo retains its natural size. */
+.hero-scroll-frame {
+  height: clamp(280px, 85vw, 385px);
 }
-.hero-photo-slot[data-direction="down"] {
-  --photo-offset: calc(-1 * var(--photo-travel));
+.hero-scroll-window {
+  height: 100%;
+  overflow: clip;
+  mask-image: linear-gradient(to bottom, transparent, #000 12px, #000 calc(100% - 12px), transparent);
 }
-.hero-photo-slot[data-direction="up"] {
-  --photo-offset: var(--photo-travel);
+.hero-scroll-track {
+  will-change: transform;
 }
-@media (min-width: 1024px) {
-  .hero-photo-slot { --photo-travel: 28px; }
+.hero-scroll-up {
+  animation: hero-scroll-up 48s linear infinite;
 }
-.hero-photo-card {
-  transition: border-color 200ms ease, opacity 300ms ease, transform 300ms ease;
+.hero-scroll-down {
+  animation: hero-scroll-down 53s linear infinite;
 }
-.hero-photo-entering {
-  animation: photo-slide-in 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+.hero-scroll-frame[data-paused="true"] .hero-scroll-track,
+.hero-scroll-frame:has(:focus-visible) .hero-scroll-track {
+  animation-play-state: paused;
 }
-.hero-photo-leaving {
-  opacity: 0.4;
-  transform: translateY(calc(-1 * var(--photo-offset)));
+@keyframes hero-scroll-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
 }
-@keyframes photo-slide-in {
-  from { opacity: 0.4; transform: translateY(var(--photo-offset)); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes hero-scroll-down {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+@media (min-width: 640px) {
+  .hero-scroll-frame { height: 450px; }
+}
+@media (min-width: 1280px) {
+  .hero-scroll-frame { height: 510px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-photo-entering { animation: none; }
-  .hero-photo-leaving { transform: none; opacity: 1; }
-  .hero-photo-card { transition: none; }
+  .hero-scroll-frame { height: auto; }
+  .hero-scroll-window { height: auto; overflow: visible; mask-image: none; }
+  .hero-scroll-track { animation: none; transform: none; will-change: auto; }
+  .hero-scroll-group:not(:first-child),
+  .hero-scroll-group > button:not(:first-child) { display: none; }
+  .hero-scroll-group { padding-bottom: 0; }
 }
