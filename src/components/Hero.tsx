@@ -1,12 +1,5 @@
-import { FullPhoto } from "@/components/FullPhoto";
 import Link from "next/link";
 import { AnimatedImageColumns } from "@/components/AnimatedImageColumns";
-
-const highlights = [
-  { src: "/images/realisations/moto-fleurs-ensemble.webp", alt: "Covering moto personnalisé", label: "Covering moto", href: "/realisations/covering-moto" },
-  { src: "/images/realisations/auto-noire-atelier.webp", alt: "Voiture noire avec covering mat", label: "Covering voiture", href: "/realisations/covering-voiture" },
-  { src: "/images/projects-web/IMG_0344.jpg", alt: "Film solaire sur vitrages", label: "Films solaires", href: "/realisations/films-solaires" },
-];
 
 export function Hero() {
   return (
@@ -33,13 +26,7 @@ export function Hero() {
             <Link href="/services/film-solaire-batiment" className="hover:text-white underline decoration-white/20 underline-offset-4">Films solaires</Link>
           </div>
         </div>
-        <div className="hidden animate-fade-up lg:block [animation-delay:160ms]"><AnimatedImageColumns /></div>
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:hidden">
-          {highlights.map((item) => <Link key={item.src} href={item.href} className="group overflow-hidden rounded-xl border border-white/15 bg-white/5 sm:rounded-2xl">
-            <FullPhoto src={item.src} alt={item.alt} sizes="33vw" priority />
-            <span className="block px-2 py-2 text-[10px] font-semibold leading-tight text-white sm:px-3 sm:py-3 sm:text-sm">{item.label}</span>
-          </Link>)}
-        </div>
+        <div className="min-w-0 animate-fade-up [animation-delay:160ms]"><AnimatedImageColumns /></div>
       </div>
     </section>
   );

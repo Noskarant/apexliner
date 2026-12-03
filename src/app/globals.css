@@ -185,10 +185,6 @@ body {
   animation: orb-drift-five 16s ease-in-out infinite alternate;
 }
 
-.hero-animation:hover .animate-column-up,
-.hero-animation:hover .animate-column-down,
-.hero-animation:focus-within .animate-column-up,
-.hero-animation:focus-within .animate-column-down { animation-play-state: paused !important; }
 .gallery-dialog::backdrop { background: #000; }
 #realisations .section-heading h2 { font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.08; }
 
@@ -200,14 +196,6 @@ body {
   animation: reveal-up both;
   animation-timeline: view();
   animation-range: entry 0% cover 30%;
-}
-
-.animate-column-up {
-  animation: column-up 28s linear infinite;
-}
-
-.animate-column-down {
-  animation: column-down 31s linear infinite;
 }
 
 .mobile-snap-row {
@@ -239,24 +227,6 @@ body {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes column-up {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-50%);
-  }
-}
-
-@keyframes column-down {
-  from {
-    transform: translateY(-50%);
-  }
-  to {
     transform: translateY(0);
   }
 }
@@ -355,12 +325,36 @@ body {
   }
 }
 
-/* Photos always retain their own proportions; only opacity is animated. */
-@keyframes photo-fade {
-  from { opacity: 0.6; }
-  to { opacity: 1; }
+/* Each whole photo slides into view within reserved space. No crop or zoom. */
+.hero-photo-slot {
+  --photo-travel: 12px;
+  padding-block: var(--photo-travel);
 }
-.photo-fade { animation: photo-fade 420ms ease-out both; }
+.hero-photo-slot[data-direction="down"] {
+  --photo-offset: calc(-1 * var(--photo-travel));
+}
+.hero-photo-slot[data-direction="up"] {
+  --photo-offset: var(--photo-travel);
+}
+@media (min-width: 1024px) {
+  .hero-photo-slot { --photo-travel: 28px; }
+}
+.hero-photo-card {
+  transition: border-color 200ms ease, opacity 300ms ease, transform 300ms ease;
+}
+.hero-photo-entering {
+  animation: photo-slide-in 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-photo-leaving {
+  opacity: 0.4;
+  transform: translateY(calc(-1 * var(--photo-offset)));
+}
+@keyframes photo-slide-in {
+  from { opacity: 0.4; transform: translateY(var(--photo-offset)); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .photo-fade { animation: none; }
+  .hero-photo-entering { animation: none; }
+  .hero-photo-leaving { transform: none; opacity: 1; }
+  .hero-photo-card { transition: none; }
 }
