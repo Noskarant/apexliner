@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { GallerySection } from "@/components/GallerySection";
@@ -6,7 +7,8 @@ import { Hero } from "@/components/Hero";
 import { PartnersSection } from "@/components/PartnersSection";
 import { PartnerSpotlightSection } from "@/components/PartnerSpotlightSection";
 import { ServicesSection } from "@/components/ServicesSection";
-import { SolarFilmSection } from "@/components/SolarFilmSection";
+
+export const metadata: Metadata = { alternates: { canonical: "https://apexliner.ch/" } };
 
 export default function Home() {
   return (
@@ -20,11 +22,10 @@ export default function Home() {
       </div>
       <Header />
       <Hero />
+      <GallerySection />
       <ServicesSection />
-      <SolarFilmSection />
       <PartnersSection />
       <PartnerSpotlightSection />
-      <GallerySection />
       <ContactSection />
       <Footer />
     </main>

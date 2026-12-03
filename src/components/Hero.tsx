@@ -1,75 +1,45 @@
+import Image from "next/image";
+import Link from "next/link";
 import { AnimatedImageColumns } from "@/components/AnimatedImageColumns";
 import { assetPath } from "@/lib/assetPath";
 
-const mobileImages = [
-  {
-    src: "/images/projects-web/IMG_0344.jpg",
-    alt: "Film solaire sur vitrages de bâtiment",
-  },
-  {
-    src: "/images/projects-web/IMG_0790.jpg",
-    alt: "Covering moto violet",
-  },
-  {
-    src: "/images/projects-web/IMG_0323.jpg",
-    alt: "Marquage publicitaire sur vitrine",
-  },
+const highlights = [
+  { src: "/images/realisations/moto-fleurs-ensemble.webp", alt: "Covering moto personnalisé", label: "Covering moto", href: "/realisations/covering-moto" },
+  { src: "/images/realisations/audi-covering.webp", alt: "Audi personnalisée par covering", label: "Covering voiture", href: "/realisations/covering-voiture" },
+  { src: "/images/projects-web/IMG_0344.jpg", alt: "Film solaire sur vitrages", label: "Films solaires", href: "/realisations/films-solaires" },
 ];
 
 export function Hero() {
   return (
-    <section id="accueil" className="relative pt-20 sm:pt-36">
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/2 top-0 h-[720px] w-[940px] -translate-x-1/2 rounded-full bg-white/[0.11] blur-3xl" />
-        <div className="absolute right-0 top-36 h-96 w-96 rounded-full bg-violet-500/20 blur-3xl" />
+    <section id="accueil" className="relative pt-24 sm:pt-32 lg:pt-36">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute right-0 top-16 h-96 w-96 rounded-full bg-violet-500/15 blur-3xl" />
       </div>
-
-      <div className="section-shell relative grid min-w-0 max-w-full items-center gap-10 pb-16 sm:gap-14 sm:pb-0 lg:min-h-[calc(100vh-22rem)] lg:grid-cols-[1.05fr_0.95fr]">
-        <div className="min-w-0 max-w-full animate-fade-up text-center sm:max-w-3xl sm:text-left">
-          <p className="mx-auto mb-4 inline-flex max-w-full rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 text-center text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-white/60 sm:mx-0 sm:mb-6 sm:px-4 sm:text-left sm:text-xs sm:tracking-[0.24em]">
-            Pose professionnelle en Suisse
-          </p>
-          <h1 className="mx-auto max-w-full text-balance font-display text-[1.86rem] font-extrabold leading-[1.06] tracking-[-0.035em] text-white min-[390px]:text-[1.98rem] sm:mx-0 sm:text-6xl sm:leading-[0.98] sm:tracking-[-0.06em] lg:text-7xl">
-            <span className="block sm:inline">Films solaires,</span>{" "}
-            <span className="block sm:inline">covering &</span>{" "}
-            <span className="block sm:inline">marquage</span>{" "}
-            <span className="block sm:inline">publicitaire</span>{" "}
-            <span className="block sm:inline">en Suisse</span>
+      <div className="section-shell relative grid items-center gap-6 pb-3 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:pb-10">
+        <div className="min-w-0 animate-fade-up">
+          <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.17em] text-white/55 sm:mb-5 sm:text-xs">Échallens · Canton de Vaud · Suisse</p>
+          <h1 className="max-w-3xl text-balance font-display text-[2.1rem] font-extrabold leading-[1.07] tracking-[-0.05em] text-white min-[390px]:text-[2.4rem] sm:text-6xl lg:text-[4.3rem]">
+            Covering <span className="text-white/60">&amp;</span> films solaires
           </h1>
-          <p className="mx-auto mt-4 max-w-full text-[0.96rem] leading-7 text-white/64 sm:mx-0 sm:mt-7 sm:max-w-2xl sm:text-xl sm:leading-8">
-            APEX LINER accompagne les professionnels et particuliers dans la pose de films solaires pour bâtiments, de covering et de marquage publicitaire, avec des solutions durables, esthétiques et adaptées à chaque projet.
+          <p className="mt-4 max-w-xl text-[0.94rem] leading-6 text-white/72 sm:mt-6 sm:text-lg sm:leading-8">
+            Personnalisez votre voiture ou votre moto, améliorez le confort de vos vitrages et donnez de la visibilité à votre entreprise avec nos solutions sur mesure.
           </p>
-          <div className="mx-auto mt-6 flex min-w-0 max-w-xs flex-col items-stretch gap-3 sm:mx-0 sm:mt-9 sm:max-w-full sm:flex-row">
-            <a href="mailto:Contact@apexliner.ch" className="btn-primary min-w-0 justify-center text-center">
-              Demander un devis
-            </a>
-            <a href="#services" className="btn-secondary min-w-0 justify-center text-center">
-              Voir les services
-            </a>
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:gap-3">
+            <Link href="#realisations" className="btn-primary justify-center">Voir les photos <span aria-hidden="true">↓</span></Link>
+            <Link href="/contact" className="btn-secondary justify-center">Demander un devis</Link>
           </div>
-          <div className="mx-auto mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6 sm:mx-0 sm:mt-12 sm:gap-4 sm:pt-8">
-            {["Films solaires", "Covering", "Marquage"].map((item) => (
-              <div key={item}>
-                <p className="text-[0.62rem] uppercase tracking-[0.18em] text-white/35 sm:text-xs sm:tracking-[0.22em]">Service</p>
-                <p className="mt-2 text-xs font-semibold text-white/78 sm:text-sm">{item}</p>
-              </div>
-            ))}
+          <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-white/60 sm:mt-8 sm:gap-4 sm:text-sm">
+            <Link href="/services/covering-automobile" className="hover:text-white underline decoration-white/20 underline-offset-4">Covering auto</Link><span aria-hidden="true">·</span>
+            <Link href="/services/covering-moto" className="hover:text-white underline decoration-white/20 underline-offset-4">Covering moto</Link><span aria-hidden="true">·</span>
+            <Link href="/services/film-solaire-batiment" className="hover:text-white underline decoration-white/20 underline-offset-4">Films solaires</Link>
           </div>
         </div>
-
-        <div className="hidden animate-fade-up lg:block [animation-delay:160ms]">
-          <AnimatedImageColumns />
-        </div>
-      </div>
-
-      <div className="section-shell relative lg:hidden">
-        <div className="mobile-snap-row -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-4">
-          {mobileImages.map((image) => (
-            <a key={image.src} href={assetPath(image.src)} target="_blank" rel="noreferrer" className="relative h-64 w-[78vw] shrink-0 snap-center overflow-hidden rounded-[1.35rem] border border-white/10 bg-white/[0.04]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={assetPath(image.src)} alt={image.alt} className="h-full w-full object-cover opacity-[0.82] saturate-[0.85]" />
-            </a>
-          ))}
+        <div className="hidden animate-fade-up lg:block [animation-delay:160ms]"><AnimatedImageColumns /></div>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:hidden">
+          {highlights.map((item) => <Link key={item.src} href={item.href} className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/15 bg-white/5 sm:aspect-[4/3] sm:rounded-2xl">
+            <Image src={assetPath(item.src)} alt={item.alt} fill sizes="33vw" priority className="object-cover transition group-hover:scale-105"/>
+            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-2 pb-2 pt-6 text-[10px] font-semibold leading-tight text-white sm:px-4 sm:pb-4 sm:text-sm">{item.label}</span>
+          </Link>)}
         </div>
       </div>
     </section>

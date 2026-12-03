@@ -34,11 +34,13 @@ export function Header() {
           </a>
         </div>
 
+        <div className="flex items-center gap-2 lg:hidden">
+        <Link href="/realisations" className="rounded-full border border-white/15 px-3 py-2 text-xs font-bold text-white">Photos</Link>
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
           className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] lg:hidden"
-          aria-label="Ouvrir le menu"
+          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
         >
           <span className="relative h-4 w-5">
@@ -47,6 +49,7 @@ export function Header() {
             <span className={`absolute left-0 top-4 h-px w-5 bg-white transition ${open ? "-translate-y-2 -rotate-45" : ""}`} />
           </span>
         </button>
+        </div>
       </div>
 
       {open && (

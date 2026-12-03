@@ -10,7 +10,7 @@ export function Footer() {
           <div>
             <Logo />
             <p className="mt-4 text-sm text-white/45">
-              Films solaires, covering & marquage publicitaire à Bussigny.
+              Covering, films solaires & marquage publicitaire à Échallens.
             </p>
             <p className="mt-2 max-w-xl text-xs leading-5 text-white/35">
               Base principale : {businessInfo.locality}, canton de {businessInfo.region}. Zones proches : {localAreaLabel}.
@@ -23,7 +23,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-6 text-xs text-white/35">
           <Link href="/zone-intervention-bussigny-lausanne" className="transition hover:text-white/70">
-            Zone Bussigny-Lausanne
+            Zone Échallens & Lausanne
           </Link>
           <Link href="/mentions-legales" className="transition hover:text-white/70">
             Mentions légales

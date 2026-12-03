@@ -39,7 +39,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     description: service.description,
     url: `${siteUrl}/services/${service.slug}/`,
     provider: {
-      "@type": "HomeAndConstructionBusiness",
+      "@type": "LocalBusiness",
       "@id": `${siteUrl}/#business`,
       name: businessInfo.name,
       url: siteUrl,

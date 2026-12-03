@@ -17,13 +17,13 @@ const body = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "APEX LINER | Films solaires, covering & marquage publicitaire à Bussigny",
+  title: "APEX LINER | Covering moto & voiture, films solaires à Échallens, Vaud",
   description:
-    "Entreprise basée à Bussigny, dans le canton de Vaud, spécialisée dans la pose de films solaires, covering et marquage publicitaire.",
+    "APEX LINER à Échallens (Vaud) : covering moto et voiture, finition carbone, films solaires pour bâtiments et marquage publicitaire. Découvrez nos réalisations.",
   openGraph: {
-    title: "APEX LINER | Films solaires, covering & marquage publicitaire à Bussigny",
+    title: "APEX LINER | Covering moto & voiture, films solaires à Échallens, Vaud",
     description:
-      "Entreprise basée à Bussigny, dans le canton de Vaud, spécialisée dans la pose de films solaires, covering et marquage publicitaire.",
+      "APEX LINER à Échallens (Vaud) : covering moto et voiture, finition carbone, films solaires pour bâtiments et marquage publicitaire. Découvrez nos réalisations.",
     siteName: "APEX LINER",
     images: ["/images/logo-wide.jpeg"],
     type: "website",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 
 const localBusinessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "HomeAndConstructionBusiness",
+  "@type": "LocalBusiness",
   "@id": `${siteUrl}/#business`,
   name: businessInfo.name,
   url: `${siteUrl}/`,

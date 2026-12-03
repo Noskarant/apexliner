@@ -1,9 +1,12 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { businessInfo, localAreaLabel } from "@/lib/local-seo";
+import Image from "next/image";
+import { assetPath } from "@/lib/assetPath";
+import { businessInfo, localAreaLabel, mapAddress, mapSearchUrl, mapEmbedUrl } from "@/lib/local-seo";
 
 export function ContactSection() {
+  const [showMap, setShowMap] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -35,16 +38,23 @@ export function ContactSection() {
             Parlons de votre projet
           </h2>
           <p className="mt-5 max-w-xl text-base leading-7 text-white/60 sm:mt-6 sm:text-lg sm:leading-8">
-            APEX LINER est basée à Bussigny, dans le canton de Vaud. Pour une demande de devis à Bussigny, Crissier,
-            Renens, Ecublens ou Lausanne, contactez l’entreprise par email.
+            Retrouvez-nous à Échallens, dans le canton de Vaud. Contactez-nous pour votre projet de covering, finition carbone, films solaires ou marquage.
           </p>
           <div className="mt-5 space-y-2 text-sm leading-6 text-white/50">
-            <p>Localisation principale : {businessInfo.locality}, canton de {businessInfo.region}.</p>
+            <p className="text-base font-semibold text-white/85">{mapAddress}</p>
             <p>Zones proches : {localAreaLabel}.</p>
           </div>
           <a href={`mailto:${businessInfo.email}`} className="mt-6 inline-flex break-all text-lg font-bold text-white underline decoration-white/20 underline-offset-8 transition hover:decoration-white sm:mt-8 sm:text-xl">
             {businessInfo.email}
           </a>
+          <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+            <div className="relative aspect-[2/1] overflow-hidden"><Image src={assetPath("/images/realisations/equipe-atelier.webp")} alt="L’équipe APEX LINER dans l’atelier" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover object-[center_45%]"/></div>
+            <div className="flex flex-wrap gap-2 p-4">
+              <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Itinéraire Google Maps ↗</a>
+              {!showMap && <button type="button" onClick={()=>setShowMap(true)} className="btn-secondary">Afficher la carte</button>}
+            </div>
+            {showMap && <iframe title="Localisation APEX LINER à Échallens" src={mapEmbedUrl} referrerPolicy="no-referrer-when-downgrade" loading="lazy" className="h-64 w-full border-0" />}
+          </div>
         </div>
 
         <form onSubmit={prepareEmail} className="reveal rounded-[1.35rem] border border-white/10 bg-white/[0.035] p-4 shadow-2xl shadow-black/30 sm:rounded-[2rem] sm:p-8">

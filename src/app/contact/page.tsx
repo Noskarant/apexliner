@@ -5,14 +5,14 @@ import { Header } from "@/components/Header";
 import { siteUrl } from "@/lib/local-seo";
 
 export const metadata: Metadata = {
-  title: "Contact APEX LINER à Bussigny | Devis films, covering et marquage",
+  title: "Contact APEX LINER à Échallens | Devis films, covering et marquage",
   description:
-    "Contacter APEX LINER, entreprise basée à Bussigny dans le canton de Vaud, pour un devis de film solaire, covering ou marquage publicitaire.",
+    "Contacter APEX LINER, entreprise basée à Échallens dans le canton de Vaud, pour un devis de film solaire, covering ou marquage publicitaire.",
   alternates: { canonical: `${siteUrl}/contact/` },
   openGraph: {
-    title: "Contact APEX LINER à Bussigny",
+    title: "Contact APEX LINER à Échallens",
     description:
-      "Demande de devis pour films solaires, covering, marquage publicitaire et vitrines à Bussigny et dans la région lausannoise.",
+      "Demande de devis pour films solaires, covering, marquage publicitaire et vitrines à Échallens et dans la région lausannoise.",
     url: `${siteUrl}/contact/`,
     type: "website",
     images: ["/images/logo-wide.jpeg"],

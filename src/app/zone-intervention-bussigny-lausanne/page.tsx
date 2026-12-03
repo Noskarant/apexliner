@@ -9,19 +9,19 @@ const pageUrl = `${siteUrl}/zone-intervention-bussigny-lausanne/`;
 
 const localFaq = [
   {
-    question: "APEX LINER est-elle basée à Bussigny ?",
+    question: "Où trouver APEX LINER ?",
     answer:
-      "Oui. APEX LINER Sàrl est basée à Bussigny, dans le canton de Vaud, à l’adresse Rue de l’Industrie 28, c/o AMAFINANCE SA, 1030 Bussigny.",
+      "Retrouvez APEX LINER au 12, allée des Prés du Record, 1040 Échallens, dans le canton de Vaud.",
   },
   {
     question: "Quelles zones proches sont indiquées pour les demandes de devis ?",
     answer:
-      "Les zones proches mises en avant sont Bussigny, Crissier, Renens, Ecublens et Lausanne. Elles correspondent à la région lausannoise proche de la base de l’entreprise.",
+      "Les zones proches mises en avant sont Échallens, Bussigny, Crissier, Renens, Ecublens et Lausanne.",
   },
   {
     question: "Quels types de projets peuvent être demandés localement ?",
     answer:
-      "Les demandes peuvent concerner les films solaires pour vitrages, la protection solaire de bureaux, les vitrines de commerces, le covering automobile ou utilitaire, le marquage publicitaire de véhicules et le lettrage de vitrines.",
+      "Les demandes peuvent concerner les films solaires pour vitrages, la protection solaire de bureaux, les vitrines de commerces, le covering moto, automobile ou utilitaire, finition carbone, le marquage publicitaire de véhicules et le lettrage de vitrines.",
   },
   {
     question: "Comment préparer une demande de devis ?",
@@ -31,14 +31,14 @@ const localFaq = [
 ];
 
 export const metadata: Metadata = {
-  title: "Films solaires, covering et marquage à Bussigny et Lausanne | APEX LINER",
+  title: "Films solaires, covering et marquage à Échallens et Lausanne | APEX LINER",
   description:
-    "APEX LINER est basée à Bussigny et présente ses services de films solaires, covering et marquage pour Bussigny, Crissier, Renens, Ecublens et Lausanne.",
+    "APEX LINER est située à Échallens et présente ses services de films solaires, covering et marquage pour Échallens, Bussigny, Crissier, Renens, Ecublens et Lausanne.",
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "APEX LINER à Bussigny et dans la région lausannoise",
+    title: "APEX LINER à Échallens et dans la région lausannoise",
     description:
-      "Films solaires, covering automobile, marquage publicitaire et lettrage de vitrines autour de Bussigny, Crissier, Renens, Ecublens et Lausanne.",
+      "Films solaires, covering automobile, marquage publicitaire et lettrage de vitrines autour d’Échallens, Bussigny, Crissier, Renens, Ecublens et Lausanne.",
     url: pageUrl,
     type: "website",
     images: ["/images/logo-wide.jpeg"],
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
 export default function LocalAreaPage() {
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": "LocalBusiness",
     "@id": `${siteUrl}/#business`,
     name: businessInfo.name,
     url: `${siteUrl}/`,
@@ -67,7 +67,7 @@ export default function LocalAreaPage() {
   const webpageJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Films solaires, covering et marquage à Bussigny et Lausanne",
+    name: "Films solaires, covering et marquage à Échallens et Lausanne",
     url: pageUrl,
     about: localBusinessJsonLd,
     mainEntity: {
@@ -101,11 +101,11 @@ export default function LocalAreaPage() {
       <section className="section-shell pt-16 sm:pt-24">
         <p className="eyebrow">Zone locale</p>
         <h1 className="mt-4 max-w-4xl font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl">
-          Films solaires, covering et marquage à Bussigny et dans la région lausannoise
+          Films solaires, covering et marquage à Échallens et dans la région lausannoise
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-white/65">
-          APEX LINER est basée à Bussigny, dans le canton de Vaud. Cette page regroupe les prestations proposées
-          localement autour de Bussigny, Crissier, Renens, Ecublens et Lausanne, sans élargir la zone au-delà des
+          APEX LINER est située à Échallens, dans le canton de Vaud. Cette page regroupe les prestations proposées
+          localement autour d’Échallens, Bussigny, Crissier, Renens, Ecublens et Lausanne, sans élargir la zone au-delà des
           communes proches confirmées.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -121,11 +121,10 @@ export default function LocalAreaPage() {
       <section className="section-shell grid gap-10 py-16 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h2 className="font-display text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
-            Une base à Bussigny, proche des communes de l’ouest lausannois
+            Une adresse à Échallens, dans le canton de Vaud
           </h2>
           <p className="mt-5 text-base leading-7 text-white/62">
-            La localisation à Bussigny est pertinente pour les projets de vitrages, vitrines et véhicules situés à
-            proximité immédiate. Les demandes locales peuvent concerner un commerce à Lausanne, un bureau à Renens,
+            Notre adresse à Échallens permet de nous retrouver pour les projets de personnalisation de véhicules et de films pour vitrages. Les demandes locales peuvent concerner un commerce à Lausanne, un bureau à Renens,
             un utilitaire professionnel à Crissier, une vitrine à Ecublens ou un bâtiment à Bussigny.
           </p>
           <p className="mt-4 text-base leading-7 text-white/62">
@@ -150,7 +149,7 @@ export default function LocalAreaPage() {
         <div className="section-shell">
           <p className="eyebrow">Prestations</p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
-            Services proposés autour de Bussigny et Lausanne
+            Services proposés autour d’Échallens et Lausanne
           </h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {servicePages.map((service) => (
