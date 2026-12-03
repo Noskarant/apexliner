@@ -1,11 +1,10 @@
-import Image from "next/image";
+import { FullPhoto } from "@/components/FullPhoto";
 import Link from "next/link";
 import { AnimatedImageColumns } from "@/components/AnimatedImageColumns";
-import { assetPath } from "@/lib/assetPath";
 
 const highlights = [
   { src: "/images/realisations/moto-fleurs-ensemble.webp", alt: "Covering moto personnalisé", label: "Covering moto", href: "/realisations/covering-moto" },
-  { src: "/images/realisations/audi-covering.webp", alt: "Audi personnalisée par covering", label: "Covering voiture", href: "/realisations/covering-voiture" },
+  { src: "/images/realisations/auto-noire-atelier.webp", alt: "Voiture noire avec covering mat", label: "Covering voiture", href: "/realisations/covering-voiture" },
   { src: "/images/projects-web/IMG_0344.jpg", alt: "Film solaire sur vitrages", label: "Films solaires", href: "/realisations/films-solaires" },
 ];
 
@@ -25,7 +24,7 @@ export function Hero() {
             Personnalisez votre voiture ou votre moto, améliorez le confort de vos vitrages et donnez de la visibilité à votre entreprise avec nos solutions sur mesure.
           </p>
           <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:gap-3">
-            <Link href="#realisations" className="btn-primary justify-center">Voir les photos <span aria-hidden="true">↓</span></Link>
+            <Link href="#realisations" className="btn-primary justify-center">Voir les photos</Link>
             <Link href="/contact" className="btn-secondary justify-center">Demander un devis</Link>
           </div>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-medium text-white/60 sm:mt-8 sm:gap-4 sm:text-sm">
@@ -36,9 +35,9 @@ export function Hero() {
         </div>
         <div className="hidden animate-fade-up lg:block [animation-delay:160ms]"><AnimatedImageColumns /></div>
         <div className="grid grid-cols-3 gap-2 sm:gap-3 lg:hidden">
-          {highlights.map((item) => <Link key={item.src} href={item.href} className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-white/15 bg-white/5 sm:aspect-[4/3] sm:rounded-2xl">
-            <Image src={assetPath(item.src)} alt={item.alt} fill sizes="33vw" priority className="object-cover transition group-hover:scale-105"/>
-            <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 to-transparent px-2 pb-2 pt-6 text-[10px] font-semibold leading-tight text-white sm:px-4 sm:pb-4 sm:text-sm">{item.label}</span>
+          {highlights.map((item) => <Link key={item.src} href={item.href} className="group overflow-hidden rounded-xl border border-white/15 bg-white/5 sm:rounded-2xl">
+            <FullPhoto src={item.src} alt={item.alt} sizes="33vw" priority />
+            <span className="block px-2 py-2 text-[10px] font-semibold leading-tight text-white sm:px-3 sm:py-3 sm:text-sm">{item.label}</span>
           </Link>)}
         </div>
       </div>

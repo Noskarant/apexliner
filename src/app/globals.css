@@ -354,3 +354,13 @@ body {
     filter: blur(28px);
   }
 }
+
+/* Photos always retain their own proportions; only opacity is animated. */
+@keyframes photo-fade {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+.photo-fade { animation: photo-fade 420ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .photo-fade { animation: none; }
+}

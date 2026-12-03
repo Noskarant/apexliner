@@ -21,8 +21,8 @@ export const albums: Album[] = [
     previous("IMG_0801", "Finition brillante d’une moto Yamaha"),
   ]},
   {slug: "covering-voiture", title: "Covering voiture", description: "Découvrez les habillages de carrosserie, les finitions mates et les personnalisations automobiles réalisées par APEX LINER.", service: "covering-automobile", images: [
-    photo("audi-covering", "Audi blanche avec bandes noires de covering"),
     photo("auto-noire-atelier", "Voiture noire dans l’atelier APEX LINER"),
+    photo("audi-covering", "Audi blanche avec bandes noires de covering"),
     photo("audi-capot", "Détail de bande noire de covering sur le capot Audi"),
     photo("audi-arriere", "Détail du covering arrière d’une Audi blanche"),
     photo("auto-detail-mat-01", "Finition mate et raccord de carrosserie automobile"),

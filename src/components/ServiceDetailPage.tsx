@@ -1,6 +1,6 @@
-import Image from "next/image";
+import { FullPhoto } from "@/components/FullPhoto";
 import Link from "next/link";
-import { assetPath } from "@/lib/assetPath";
+import { photoDimensions } from "@/lib/photo-dimensions";
 import { albums } from "@/lib/gallery";
 import type { ServicePage } from "@/lib/service-pages";
 
@@ -9,20 +9,21 @@ type Props = { service: ServicePage };
 export function ServiceDetailPage({ service }: Props) {
   const related = service.relatedSlugs;
   const album = albums.find(item => item.service === service.slug);
+  const { width, height } = photoDimensions[service.image];
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#070708] text-white">
       <section className="section-shell pt-32 sm:pt-40">
-        <Link href="/services" className="text-sm font-semibold text-white/55 transition hover:text-white">← Tous les services</Link>
-        <div className="mt-8 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
+        <Link href="/services" className="text-sm font-semibold text-white/55 transition hover:text-white">Tous les services</Link>
+        <div className="mt-8 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="eyebrow">Expertise APEX LINER</p>
             <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl">{service.name}</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/65">{service.intro}</p>
-            <div className="mt-8 flex flex-wrap gap-3"><Link href="/contact" className="btn-primary">Demander un devis</Link>{album && <Link href={`/realisations/${album.slug}`} className="btn-secondary">Voir les photos →</Link>}</div>
+            <div className="mt-8 flex flex-wrap gap-3"><Link href="/contact" className="btn-primary">Demander un devis</Link>{album && <Link href={`/realisations/${album.slug}`} className="btn-secondary">Voir les photos</Link>}</div>
           </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[1.35rem] border border-white/10 bg-black sm:rounded-[2rem]">
-            <Image src={assetPath(service.image)} alt={service.imageAlt} fill priority sizes="(max-width: 1024px) 100vw, 55vw" className="object-cover opacity-85" />
+          <div className={`mx-auto w-full overflow-hidden rounded-[1.35rem] border border-white/10 sm:rounded-[2rem] ${width < height ? "max-w-[360px] sm:max-w-[440px]" : "max-w-full"}`}>
+            <FullPhoto src={service.image} alt={service.imageAlt} priority sizes="(max-width: 640px) 100vw, 440px" />
           </div>
         </div>
       </section>

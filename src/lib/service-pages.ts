@@ -91,8 +91,8 @@ export const servicePages: ServicePage[] = [
     title: "Covering voiture à Échallens et Lausanne | APEX LINER",
     description: "Covering automobile avec films professionnels à Échallens et dans le canton de Vaud : changement d’apparence, finitions soignées et pose sur mesure.",
     intro: "Le covering automobile transforme l’apparence d’un véhicule grâce à un film adhésif posé sur sa carrosserie. Le projet se définit autour de la teinte, de la finition, des éléments à couvrir et de l’état du support.",
-    image: "/images/realisations/audi-covering.webp",
-    imageAlt: "Audi personnalisée avec un covering noir",
+    image: "/images/realisations/auto-noire-atelier.webp",
+    imageAlt: "Voiture noire mate entièrement visible dans l’atelier APEX LINER",
     benefits: ["Modifier l’apparence sans repeindre la carrosserie", "Choisir une finition mate, brillante ou particulière", "Personnaliser certaines zones du véhicule", "Prévoir un projet esthétique cohérent"],
     supports: ["Voitures particulières", "Motos et deux-roues", "Éléments de carrosserie", "Véhicules de représentation"],
     process: [

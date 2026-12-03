@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { assetPath } from "@/lib/assetPath";
+import { FullPhoto } from "@/components/FullPhoto";
 import { useState } from "react";
 
 const benefits = [
@@ -34,12 +33,9 @@ export function SolarFilmSection() {
           </div>
 
           <div className="reveal rounded-[1.35rem] border border-white/10 bg-[#0d0d10] p-4 shadow-2xl shadow-black/30 sm:rounded-[2rem] sm:p-8">
-            <button type="button" onClick={() => setSelected(true)} className="relative mb-5 block h-56 w-full cursor-pointer overflow-hidden rounded-[1rem] border border-white/10 bg-neutral-950 text-left sm:mb-7 sm:h-72 sm:rounded-[1.5rem]">
-              <Image src={assetPath("/images/projects-web/IMG_0410.jpg")} alt="Films adhésifs d'intimité posés sur vitrages intérieurs" fill sizes="(max-width: 1024px) 100vw, 620px" className="object-cover opacity-[0.82] saturate-[0.84] transition duration-700 hover:scale-[1.03] hover:opacity-95" />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <span className="absolute bottom-3 left-3 rounded-full border border-white/10 bg-black/45 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.15em] text-white/72 backdrop-blur sm:bottom-4 sm:left-4 sm:text-xs sm:tracking-[0.18em]">
-                Film adhésif vitrage
-              </span>
+            <button type="button" onClick={() => setSelected(true)} className="relative mb-5 block w-full cursor-pointer overflow-hidden rounded-[1rem] border border-white/10 bg-neutral-950 text-left sm:mb-7 sm:rounded-[1.5rem]">
+              <FullPhoto src="/images/projects-web/IMG_0410.jpg" alt="Films adhésifs d'intimité posés sur vitrages intérieurs" sizes="(max-width: 1024px) 100vw, 620px" />
+              <span className="block px-3 py-3 text-xs font-semibold text-white/75">Film adhésif vitrage</span>
             </button>
             <p className="text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
               Le film solaire permet d’améliorer le confort thermique, de limiter l’éblouissement et de valoriser les vitrages existants sans travaux lourds. APEX LINER travaille avec des films professionnels adaptés aux besoins des particuliers, entreprises, commerces et bâtiments tertiaires.
@@ -73,8 +69,8 @@ export function SolarFilmSection() {
           <button type="button" className="absolute right-4 top-4 z-10 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-semibold text-white">
             Fermer
           </button>
-          <div className="relative h-[76vh] w-full max-w-5xl overflow-hidden rounded-[1.25rem] border border-white/10 bg-black sm:rounded-[2rem]">
-            <Image src={assetPath("/images/projects-web/IMG_0410.jpg")} alt="Films adhésifs d'intimité posés sur vitrages intérieurs" fill sizes="90vw" className="object-contain" />
+          <div className="flex h-[76dvh] w-full max-w-5xl items-center justify-center">
+            <FullPhoto src="/images/projects-web/IMG_0410.jpg" alt="Films adhésifs d'intimité posés sur vitrages intérieurs" sizes="90vw" enlarged />
           </div>
         </div>
       )}

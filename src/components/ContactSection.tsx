@@ -1,8 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import Image from "next/image";
-import { assetPath } from "@/lib/assetPath";
+import { FullPhoto } from "@/components/FullPhoto";
 import { businessInfo, localAreaLabel, mapAddress, mapSearchUrl, mapEmbedUrl } from "@/lib/local-seo";
 
 export function ContactSection() {
@@ -47,10 +46,10 @@ export function ContactSection() {
           <a href={`mailto:${businessInfo.email}`} className="mt-6 inline-flex break-all text-lg font-bold text-white underline decoration-white/20 underline-offset-8 transition hover:decoration-white sm:mt-8 sm:text-xl">
             {businessInfo.email}
           </a>
-          <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
-            <div className="relative aspect-[2/1] overflow-hidden"><Image src={assetPath("/images/realisations/equipe-atelier.webp")} alt="L’équipe APEX LINER dans l’atelier" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover object-[center_45%]"/></div>
+          <div className="mt-7 max-w-[420px] overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+            <FullPhoto src="/images/realisations/equipe-atelier.webp" alt="L’équipe APEX LINER dans l’atelier" sizes="(max-width: 640px) 100vw, 420px" />
             <div className="flex flex-wrap gap-2 p-4">
-              <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Itinéraire Google Maps →</a>
+              <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Itinéraire Google Maps</a>
               {!showMap && <button type="button" onClick={()=>setShowMap(true)} className="btn-secondary">Afficher la carte</button>}
             </div>
             {showMap && <iframe title="Localisation APEX LINER à Échallens" src={mapEmbedUrl} referrerPolicy="no-referrer-when-downgrade" loading="lazy" className="h-64 w-full border-0" />}
