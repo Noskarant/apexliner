@@ -26,7 +26,7 @@ export function GallerySection({ standalone = false }: { standalone?: boolean })
               </div>
               <div className="flex flex-1 items-center justify-between gap-2 p-3 sm:p-5">
                 <div><h3 className="font-display text-sm font-bold leading-tight text-white sm:text-xl">{album.title}</h3><span className="mt-1 block text-[11px] font-medium text-white/55 sm:text-sm">Voir l’album</span></div>
-                <span aria-hidden="true" className="shrink-0 rounded-full border border-white/20 p-1.5 text-white sm:p-2">↗</span>
+                <span aria-hidden="true" className="shrink-0 rounded-full border border-white/20 p-1.5 text-white sm:p-2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
               </div>
             </Link>
           ))}

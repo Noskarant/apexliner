@@ -50,7 +50,7 @@ export function ContactSection() {
           <div className="mt-7 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
             <div className="relative aspect-[2/1] overflow-hidden"><Image src={assetPath("/images/realisations/equipe-atelier.webp")} alt="L’équipe APEX LINER dans l’atelier" fill sizes="(max-width: 1024px) 100vw, 45vw" className="object-cover object-[center_45%]"/></div>
             <div className="flex flex-wrap gap-2 p-4">
-              <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Itinéraire Google Maps ↗</a>
+              <a href={mapSearchUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">Itinéraire Google Maps →</a>
               {!showMap && <button type="button" onClick={()=>setShowMap(true)} className="btn-secondary">Afficher la carte</button>}
             </div>
             {showMap && <iframe title="Localisation APEX LINER à Échallens" src={mapEmbedUrl} referrerPolicy="no-referrer-when-downgrade" loading="lazy" className="h-64 w-full border-0" />}
